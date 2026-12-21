@@ -3,18 +3,11 @@
 from pathlib import Path
 from html import escape
 import re
+import site_copy
 
 ROOT = Path(__file__).resolve().parent
 BASE = '/tidyhamster'
 DATE = '2026-12-21'
-HEADLINES = {'zh-hant':'為重要回憶，留一點空間。','zh-hans':'为重要回忆，腾一点空间。','en':'Room for your favorite memories.','ja':'大切な思い出に、ゆとりを。','ko':'소중한 추억을 위한 여유.'}
-GUIDES = {
- 'zh-hant': ['遇到問題，讓我們陪您一起處理。','恢復購買、取消訂閱與照片整理常見問題。','您的使用與購買權利','照片與資料如何處理','取消訂閱與申請退款','目前狀態與取得協助'],
- 'zh-hans': ['遇到问题，我们陪您一起解决。','恢复购买、取消订阅和照片整理常见问题。','您的使用与购买权利','照片与数据如何处理','取消订阅与申请退款','当前状态与获取帮助'],
- 'en': ['A little help, whenever you need it.','Restore purchases, manage subscriptions and find photo answers.','Your rights when using and purchasing','How photos and data are handled','Cancel subscriptions and request refunds','Current status and ways to get help'],
- 'ja': ['お困りのときも、一緒に。','購入の復元、解約、写真整理のよくある質問。','利用と購入に関する権利','写真とデータの取扱い','解約と返金の手続き','現在の状態と支援の窓口'],
- 'ko': ['도움이 필요할 때도 함께합니다.','구매 복원, 구독 취소, 사진 정리 질문을 확인하세요.','이용 및 구매에 관한 권리','사진과 데이터 처리 방법','구독 취소 및 환불 요청','현재 상태 및 도움받는 방법'],
-}
 LANGS = {
  'zh-hant': dict(lang='zh-Hant', name='繁體中文', app='糰糰整理', home='首頁', support='客服支援', terms='使用條款', privacy='隱私權政策', refund='退費政策', accessibility='無障礙聲明', skip='跳至主要內容', nav='主要導覽', languages='選擇語言', date='版本 1.0 · 生效日', archive='政策版本紀錄', intro='與糰糰一起，為重要回憶留下空間。', desc='照片在裝置上分析，透過滑動與 AI 建議整理相簿。您決定保留與刪除的照片，無需建立 App 帳號。', notice=''),
  'zh-hans': dict(lang='zh-Hans', name='简体中文', app='团团整理', home='首页', support='客服支持', terms='使用条款', privacy='隐私政策', refund='退款政策', accessibility='无障碍声明', skip='跳至主要内容', nav='主导航', languages='选择语言', date='版本 1.0 · 生效日期', archive='政策版本记录', intro='和团团一起，为重要回忆腾出空间。', desc='照片在设备上分析，通过滑动和 AI 建议整理相册。由您决定保留或删除哪些照片，无需注册 App 账号。', notice='本文件为翻译版本，如有歧义以繁体中文版本为准。'),
@@ -64,16 +57,103 @@ def markdown(source):
 def url(locale,page,prefix=''):
     return f'{BASE}{prefix}/{locale}/{PAGES[page]}'
 
+def icon(name):
+    paths = {
+        'similar': '<rect x="4" y="7" width="13" height="13" rx="3"/><path d="M8 4h9a3 3 0 0 1 3 3v9"/>',
+        'blurry': '<path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+        'shots': '<rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M10.5 18h3"/>',
+        'temp': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+        'check': '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    }
+    return f'<svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{paths[name]}</svg>'
+
+def badge(locale, size='large'):
+    c=site_copy.COPY[locale]; b=site_copy.BADGES[locale]
+    img=f'<img class="badge badge-{size}" src="{BASE}/assets/badges/{b}.svg" width="{150 if size=="large" else 120}" height="{50 if size=="large" else 40}" alt="{escape(c["badge_alt"],quote=True)}">'
+    if site_copy.APP_STORE_URL:
+        return f'<a class="badge-link" href="{escape(site_copy.APP_STORE_URL,quote=True)}">{img}</a>'
+    return f'<div class="badge-soon">{img}<p class="soon"><strong>{c["soon"]}</strong><br>{c["android"]}</p></div>'
+
+def phone(locale, shot, alt, eager=False):
+    s=site_copy.SHOTS[locale]
+    loading='fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'<div class="phone"><img src="{BASE}/assets/shots/{s}-{shot}.webp" width="600" height="1305" alt="{escape(alt,quote=True)}" {loading}></div>'
+
+def mascot(pose, cls, eager=False):
+    loading='' if eager else ' loading="lazy" decoding="async"'
+    return f'<img class="mascot {cls}" src="{BASE}/assets/mascot/{pose}.webp" width="480" height="480" alt="" data-mascot="{pose}"{loading}>'
+
+def phrases(locale, text):
+    # Keep CJK headings from breaking inside a phrase; break after punctuation instead.
+    if locale not in ('zh-hant','zh-hans','ja'):
+        return text
+    parts=re.findall(r'[^，、。]+[，、。]?',text)
+    return ''.join(f'<span class="phrase">{p}</span>' for p in parts)
+
+def landing(locale):
+    d=LANGS[locale]; c=site_copy.COPY[locale]; p=site_copy.PRICES[locale]
+    directions=''.join(f'<li class="dir dir-{k}"><span class="dir-arrow" aria-hidden="true"></span><span class="dir-text"><span class="dir-way">{c["dir_"+k]}</span><strong>{c["dir_"+k+"_do"]}</strong></span></li>' for k in ['up','left','right','down'])
+    cats=''.join(f'<li><span class="cat-icon cat-{k}">{icon(k)}</span><span><strong>{c["cat_"+k]}</strong><br>{c["cat_"+k+"_d"]}</span></li>' for k in ['similar','blurry','shots','temp'])
+    points=''.join(f'<li>{icon("check")}<span>{t}</span></li>' for t in c['privacy_points'])
+    rows=''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{x}</td></tr>' for a,b,x in c['rows'])
+    plans=''.join(f'<li><span class="plan-name">{c["plan_"+k]}</span><span class="price">{p[k]}<span class="per">{c.get("per_"+per,"")}</span></span><span class="plan-desc">{c["plan_"+k+"_d"]}</span></li>' for k,per in [('monthly','month'),('yearly','year'),('lifetime','')])
+    faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in c['faq'])
+    return f'''<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy"><h1 id="hero-title">{phrases(locale,c['hero_title'])}</h1><p class="lead">{c['hero_body']}</p>{badge(locale)}</div>
+<div class="hero-visual">{phone(locale,'home',c['shot_home'],True)}{mascot('hello','mascot-hero',True)}</div>
+</section>
+<section class="feature feature-swipe" id="features" aria-labelledby="swipe-title">
+<div class="feature-visual">{phone(locale,'swipe',c['shot_swipe'])}</div>
+<div class="feature-copy"><h2 id="swipe-title">{phrases(locale,c['swipe_title'])}</h2><p>{c['swipe_body']}</p><ul class="directions">{directions}</ul><p class="note">{c['swipe_note']}</p></div>
+</section>
+<section class="feature feature-smart" aria-labelledby="smart-title">
+<div class="feature-copy"><h2 id="smart-title">{phrases(locale,c['smart_title'])}</h2><p>{c['smart_body']}</p><ul class="categories">{cats}</ul></div>
+<div class="feature-visual">{phone(locale,'smart',c['shot_smart'])}{mascot('search','mascot-smart')}</div>
+</section>
+<section class="privacy" aria-labelledby="privacy-title"><div class="privacy-inner">
+<div class="privacy-copy"><h2 id="privacy-title">{phrases(locale,c['privacy_title'])}</h2><p class="lead">{c['privacy_body']}</p><ul class="points">{points}</ul><a class="text-link" href="{url(locale,'privacy')}">{c['privacy_link']}</a></div>
+<div class="privacy-visual">{phone(locale,'privacy',c['shot_privacy'])}</div>
+</div></section>
+<section class="calm" aria-labelledby="calm-title">{mascot('cozy','mascot-calm')}<div><h2 id="calm-title">{phrases(locale,c['calm_title'])}</h2><p>{c['calm_body']}</p></div></section>
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+<h2 id="pricing-title">{phrases(locale,c['pricing_title'])}</h2><p class="section-lead">{c['pricing_body']}</p>
+<div class="table-scroll compare" role="region" tabindex="0" aria-labelledby="pricing-title"><table><thead><tr><th scope="col">{c['col_feature']}</th><th scope="col">{c['col_free']}</th><th scope="col">{c['col_pro']}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<ul class="plans" aria-label="{c['col_pro']}">{plans}</ul>
+<p class="note">{c['price_note']} <a href="{url(locale,'refund')}">{c['price_link']}</a></p>
+</section>
+<section class="faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">{c['faq_title']}</h2>{faq}<p><a class="text-link" href="{url(locale,'support')}">{c['faq_more']}</a></p></section>
+<section class="closing" id="download" aria-labelledby="closing-title">{mascot('cheer','mascot-closing')}<div><h2 id="closing-title">{phrases(locale,c['final_title'])}</h2>{badge(locale)}<p>{c['final_body']} <a href="mailto:s8710606@gmail.com">s8710606@gmail.com</a></p></div></section>'''
+
 def render(locale,page,body,prefix=''):
-    d=LANGS[locale]; title=d['home' if page=='index' else page]
+    d=LANGS[locale]; c=site_copy.COPY[locale]; title=d['home' if page=='index' else page]
+    home=url(locale,'index')
     switch=''.join(f'<a href="{url(k,page,prefix)}" lang="{v["lang"]}" hreflang="{v["lang"]}"'+(' aria-current="true"' if k==locale else '')+f'>{v["name"]}</a>' for k,v in LANGS.items())
     notice=(f'<aside class="notice">{d["notice"]} <a href="{url("zh-hant",page,prefix)}" lang="zh-Hant">繁體中文</a></aside>' if page in POLICIES and locale!='zh-hant' else '')
-    nav=''.join(f'<a href="{url(locale,k)}"'+(' aria-current="page"' if page==k and not prefix else '')+f'>{d["home" if k=="index" else k]}</a>' for k in ['index','support'])
+    links=[(f'{home}#features',c['nav_features'],False),(f'{home}#pricing',c['nav_pricing'],False),(f'{home}#faq',c['nav_faq'],False),(url(locale,'support'),d['support'],page=='support' and not prefix)]
+    nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if cur else '')+f'>{t}</a>' for h,t,cur in links)
+    download=(f'<a class="nav-download" href="{escape(site_copy.APP_STORE_URL,quote=True)}">App Store</a>' if site_copy.APP_STORE_URL else f'<a class="nav-download" href="{home}#download">{c["soon"]}</a>')
     date=f'<p class="meta">{d["date"].replace(" · "," / ")} <time datetime="{DATE}">{DATE}</time></p>' if page in POLICIES else ''
-    heading='' if page=='index' else f'<h1>{title}</h1>'
+    if page=='index':
+        content=body
+    else:
+        content=f'<article><h1>{title}</h1>{date}{notice}{body}</article>'
+    policy_links=''.join(f'<li><a href="{url(locale,k)}">{d[k]}</a></li>' for k in POLICIES)
+    lang_links=''.join(f'<li><a href="{url(k,page,prefix)}" lang="{v["lang"]}" hreflang="{v["lang"]}"'+(' aria-current="true"' if k==locale else '')+f'>{v["name"]}</a></li>' for k,v in LANGS.items())
+    page_title=f'{d["app"]}: {c["hero_title"]}' if page=='index' else f'{title} | {d["app"]}'
     return f'''<!doctype html>
-<html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="description" content="{escape(d['desc'],quote=True)}"><title>{title} · {d['app']}</title><link rel="icon" href="{BASE}/assets/icon.png"><link rel="stylesheet" href="{BASE}/assets/style.css">{''.join(f'<link rel="alternate" hreflang="{v["lang"]}" href="https://easonchang0115.github.io{url(k,page,prefix)}">' for k,v in LANGS.items())}</head>
-<body class="{'home-page' if page=='index' else 'reading-page'}"><a class="skip" href="#main">{d['skip']}</a><header><a class="brand" href="{url(locale,'index')}"><img src="{BASE}/assets/icon.png" width="44" height="44" alt=""><span>{d['app']}</span></a><nav class="main-nav" aria-label="{d['nav']}">{nav}</nav><details class="language-menu"><summary aria-label="{d['languages']}">{d['name']}</summary><nav aria-label="{d['languages']}" class="languages">{switch}</nav></details></header><main id="main" tabindex="-1"><article>{heading}{date}{notice}{body}</article></main><footer><div class="footer-brand">{d['app']}</div><p>CHUNGHAO CHANG<br><a href="mailto:s8710606@gmail.com">s8710606@gmail.com</a></p><a href="{BASE}/versions/">{d['archive']}</a></footer></body></html>'''
+<html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#FFF8F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#221A17" media="(prefers-color-scheme: dark)"><meta name="description" content="{escape(c['hero_body'] if page=='index' else d['desc'],quote=True)}"><title>{escape(page_title)}</title><link rel="icon" href="{BASE}/assets/icon.png"><link rel="apple-touch-icon" href="{BASE}/assets/icon.png"><link rel="stylesheet" href="{BASE}/assets/style.css">{''.join(f'<link rel="alternate" hreflang="{v["lang"]}" href="https://easonchang0115.github.io{url(k,page,prefix)}">' for k,v in LANGS.items())}<link rel="alternate" hreflang="x-default" href="https://easonchang0115.github.io{BASE}/"></head>
+<body class="{'home-page' if page=='index' else 'reading-page'}"><a class="skip" href="#main">{d['skip']}</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="{home}"><img src="{BASE}/assets/icon.png" width="40" height="40" alt=""><span>{d['app']}</span></a>
+<nav class="main-nav" aria-label="{d['nav']}">{nav}</nav>
+<div class="header-tools"><details class="menu language-menu"><summary><span class="visually-hidden">{d['languages']}: </span>{d['name']}</summary><nav aria-label="{d['languages']}" class="menu-panel languages">{switch}</nav></details>
+<details class="menu site-menu"><summary>{c['menu']}</summary><nav aria-label="{d['nav']}" class="menu-panel">{nav}</nav></details>{download}</div></div></header>
+<main id="main" tabindex="-1">{content}</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand"><a class="brand" href="{home}"><img src="{BASE}/assets/icon.png" width="40" height="40" alt=""><span>{d['app']}</span></a><p>{c['footer_by']} CHUNGHAO CHANG<br><a href="mailto:s8710606@gmail.com">s8710606@gmail.com</a></p></div>
+<nav aria-label="{c['footer_policies']}"><h2>{c['footer_policies']}</h2><ul>{policy_links}</ul></nav>
+<nav aria-label="{c['footer_help']}"><h2>{c['footer_help']}</h2><ul><li><a href="{url(locale,'support')}">{d['support']}</a></li><li><a href="{BASE}/versions/">{d['archive']}</a></li></ul></nav>
+<nav aria-label="{c['footer_lang']}"><h2>{c['footer_lang']}</h2><ul>{lang_links}</ul></nav>
+</div><p class="legal-line">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer></body></html>'''
 
 def write(path,text):
     p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
@@ -81,22 +161,18 @@ def write(path,text):
 def build():
     for locale,d in LANGS.items():
         for page,path in PAGES.items():
-            if page=='index':
-                g=GUIDES[locale]
-                body=f'<section class="hero"><div class="hero-copy"><h1>{HEADLINES[locale]}</h1><p class="lead">{d["desc"]}</p><a class="button" href="{url(locale,"support")}">{d["support"]}</a></div><div class="mascot-wrap"><img class="mascot" src="{BASE}/assets/hello.webp" width="480" height="480" alt="" fetchpriority="high"></div></section><section class="help-intro"><h2>{g[0]}</h2><p>{g[1]}</p></section><section class="policy-index" aria-label="{d["terms"]}">'+''.join(f'<a class="policy-row" href="{url(locale,k)}"><span>{d[k]}</span><span class="row-description">{g[i+2]}</span></a>' for i,k in enumerate(POLICIES))+'</section>'
-            else:
-                body=markdown((ROOT/'content'/locale/(page+'.md')).read_text())
+            body=landing(locale) if page=='index' else markdown((ROOT/'content'/locale/(page+'.md')).read_text())
             write(f'{locale}/{path}',render(locale,page,body))
             if page in POLICIES:
                 snapshot=ROOT/f'versions/{DATE}/{locale}/{path}'
                 if not snapshot.exists():write(str(snapshot.relative_to(ROOT)),render(locale,page,body,f'/versions/{DATE}'))
     root_html=(ROOT/'en/index.html').read_text()
-    write('index.html',root_html.replace('</head>',f'<script src="{BASE}/assets/language.js" defer></script></head>'))
-    version_body='<h1>Policy version history</h1>'
+    write('index.html',root_html.replace('</head>',f'<script src="{BASE}/assets/language.js"></script></head>'))
+    version_body=''
     for version in sorted((ROOT/'versions').iterdir(),reverse=True):
         if not version.is_dir():continue
         version_body+=f'<h2>{version.name}</h2>'+''.join('<h3 lang="'+d['lang']+'">'+d['name']+'</h3><ul>'+''.join(f'<li><a href="{url(locale,page,"/versions/"+version.name)}" lang="{d["lang"]}">{d[page]}</a></li>' for page in POLICIES)+'</ul>' for locale,d in LANGS.items())
-    write('versions/index.html',render('en','support',version_body).replace('<h1>Support</h1>','',1).replace('<title>Support','<title>Policy version history'))
+    write('versions/index.html',render('en','support',version_body).replace('<h1>Support</h1>','<h1>Policy version history</h1>',1).replace('<title>Support','<title>Policy version history').replace(' aria-current="page"',''))
     write('.nojekyll','')
     print('Built 30 localized pages, language gateway and policy archive.')
 
