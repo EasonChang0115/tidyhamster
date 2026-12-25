@@ -23,7 +23,7 @@ All paths are relative to the domain root. The former address `https://easonchan
 - `site_copy.py` – landing-page copy, prices and `APP_STORE_URL`.
 - `build.py` – generates every page and `CNAME`; `DOMAIN` is the only place the public domain is set (write `{{SITE}}` in `content/`); `check.py` validates links, languages, headings, images and that no internal notes were published.
 - `search_copy.py` – page titles, descriptions, home-page questions and answers, share-picture text and hero text for each language. `build.py` turns them into the visible page, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt`.
-- `hero/` – source of the home-page animation (three.js, pinned in `package-lock.json`). `cd hero && npm ci && npm run build` writes `assets/hero/`; `npm run share` redraws `assets/og/`. All photos in it are drawings made in `hero/art.js`.
+- `hero/` – source of the home-page animation (three.js, pinned in `package-lock.json`). `cd hero && npm ci && npm run build` writes `assets/hero/`; `npm run share` redraws `assets/og/`. Run `python3 build.py` afterwards. The animation repeats by itself; its timing is set at the top of `hero/scene.js`. All photos in it are drawings made in `hero/art.js`.
 - `fonts.py` – subsets the App’s Huninn and Nunito fonts to the characters the pages use (needs `pip install fonttools brotli`).
 - `assets/` – stylesheet, App icon, 糰糰 poses (background removed), App screenshots, official Apple badges, fonts and OFL licenses.
 

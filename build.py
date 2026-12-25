@@ -2,6 +2,7 @@
 """Build the public-only site with Python 3, without network access or dependencies."""
 from pathlib import Path
 from html import escape
+import hashlib
 import json
 import re
 import search_copy
@@ -90,18 +91,20 @@ def mascot(pose, cls, eager=False):
     loading='' if eager else ' loading="lazy" decoding="async"'
     return f'<img class="mascot {cls}" src="{BASE}/assets/mascot/{pose}.webp" width="480" height="480" alt="" data-mascot="{pose}"{loading}>'
 
+def hero_file(name):
+    # The two scripts must match: a changed one gets a new address, so no browser pairs it with an old copy.
+    return f'{BASE}/assets/hero/{name}?v={hashlib.sha256((ROOT/"assets/hero"/name).read_bytes()).hexdigest()[:8]}'
+
 def hero(locale):
     # The still picture is the first thing shown; assets/hero/hero.js may replace it with the moving one.
-    h=search_copy.HERO[locale]; a=f'{BASE}/assets/hero'; sizes='(max-width: 52rem) calc(100vw - 2.5rem), 40rem'
+    alt=search_copy.HERO[locale]; a=f'{BASE}/assets/hero'; sizes='(max-width: 52rem) calc(100vw - 2.5rem), 40rem'
     srcset=lambda k,kind: ', '.join(f'{a}/still-{k}-{w}.{kind} {w}w' for w in (656,1200))
     source=lambda kind,media,files,size=sizes: f'<source type="image/{kind}" media="{media}" srcset="{files}" sizes="{size}">'
     # Phones always use the small file: the moving picture is drawn at a similar size there. Do not inline it; that made the largest paint later.
     dark,phone_width='(prefers-color-scheme: dark)','(max-width: 52rem)'
     sources=source('avif',f'{phone_width} and {dark}',f'{a}/still-dark-656.avif 656w')+source('avif',phone_width,f'{a}/still-light-656.avif 656w')+source('avif',dark,srcset('dark','avif'))+source('avif','all',srcset('light','avif'))+source('webp',dark,srcset('dark','webp'))
-    words=''.join(f' data-{k}="{escape(h[k],quote=True)}"' for k in ('pause','play','replay'))
-    return f'''<div class="hero-visual" data-hero data-scene="{a}/scene.js" data-search="{BASE}/assets/mascot/search.webp" data-cheer="{BASE}/assets/mascot/cheer.webp">
-<div class="hero-stage"><picture>{sources}<img src="{a}/still-light-1200.webp" srcset="{srcset('light','webp')}" sizes="{sizes}" width="1200" height="1032" alt="{escape(h['alt'],quote=True)}" fetchpriority="high"></picture></div>
-<button class="hero-toggle" type="button" hidden data-state="pause"{words}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="i-pause" d="M8.5 6v12M15.5 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-replay" d="M5 12a7 7 0 1 0 2.2-5.1L5 9M5 4.5V9h4.5"/></svg><span>{h['pause']}</span></button></div>'''
+    return f'''<div class="hero-visual" data-hero data-scene="{hero_file('scene.js')}" data-search="{BASE}/assets/mascot/search.webp" data-cheer="{BASE}/assets/mascot/cheer.webp">
+<div class="hero-stage"><picture>{sources}<img src="{a}/still-light-1200.webp" srcset="{srcset('light','webp')}" sizes="{sizes}" width="1200" height="1032" alt="{escape(alt,quote=True)}" fetchpriority="high"></picture></div></div>'''
 
 def questions(locale):
     return ''.join(f'<div class="qa"><h3>{escape(q)}</h3><div><p class="answer">{escape(a)}</p>'+(f'<p>{escape(more)}</p>' if more else '')+'</div></div>' for q,a,more in search_copy.FAQ[locale])
@@ -211,7 +214,7 @@ def render(locale,page,body,prefix='',special=None):
         search=alternates(page)+sharing(page_title,description,SITE+url(locale,page),locale)+structured(locale,page)
     # These two languages show Huninn's small Latin file above the fold, so fetch it before the text is drawn.
     font=f'<link rel="preload" href="{BASE}/assets/fonts/huninn-latin.woff2" as="font" type="font/woff2" crossorigin>' if not prefix and locale in ('en','ko') else ''
-    starter=f'<script type="module" src="{BASE}/assets/hero/hero.js"></script>' if page=='index' else ''
+    starter=f'<script type="module" src="{hero_file('hero.js')}"></script>' if page=='index' else ''
     return f'''<!doctype html>
 <html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#FFF8F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#221A17" media="(prefers-color-scheme: dark)"><meta name="description" content="{escape(description,quote=True)}"><title>{escape(page_title)}</title><link rel="icon" href="{BASE}/assets/icon.png"><link rel="apple-touch-icon" href="{BASE}/assets/icon.png">{font}<link rel="stylesheet" href="{BASE}/assets/style.css">{search}{starter}</head>
 <body class="{'home-page' if page=='index' else 'reading-page'}"><a class="skip" href="#main">{d['skip']}</a>
