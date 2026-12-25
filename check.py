@@ -44,5 +44,11 @@ for locale,d in build.LANGS.items():
         if page in build.POLICIES:
             assert f'datetime="{build.DATE}"' in text,p
             if locale!='zh-hant':assert d['notice'] in text and build.url('zh-hant',page) in text,p
+assert (root/'CNAME').read_text().strip()==build.DOMAIN,'CNAME must match build.DOMAIN'
+for p in files:
+    # Snapshots keep the address printed in the policy text when it was published.
+    text=p.read_text(); head=text.split('</head>')[0]
+    assert 'github.io' not in (head if p.relative_to(root).parts[0]=='versions' else text),(p,'old address')
+    assert f'hreflang="x-default" href="{build.SITE}{build.BASE}/"' in head,(p,'x-default address')
 assert not errors,errors
 print(f'PASS: {len(files)} HTML pages; all local links, language switches, headings, images and publication filters.')

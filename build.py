@@ -6,7 +6,10 @@ import re
 import site_copy
 
 ROOT = Path(__file__).resolve().parent
-BASE = '/tidyhamster'
+# The only place the public domain is set. build() writes it to CNAME for GitHub Pages.
+DOMAIN = 'tidyhamster.haolit.net'
+SITE = f'https://{DOMAIN}'
+BASE = ''  # path prefix; the custom domain serves the site from its root
 DATE = '2026-12-21'
 LANGS = {
  'zh-hant': dict(lang='zh-Hant', name='繁體中文', app='糰糰整理', home='首頁', support='客服支援', terms='使用條款', privacy='隱私權政策', refund='退費政策', accessibility='無障礙聲明', skip='跳至主要內容', nav='主要導覽', languages='選擇語言', date='版本 1.0 · 生效日', archive='政策版本紀錄', intro='與糰糰一起，為重要回憶留下空間。', desc='照片在裝置上分析，透過滑動與 AI 建議整理相簿。您決定保留與刪除的照片，無需建立 App 帳號。', notice=''),
@@ -141,7 +144,7 @@ def render(locale,page,body,prefix=''):
     lang_links=''.join(f'<li><a href="{url(k,page,prefix)}" lang="{v["lang"]}" hreflang="{v["lang"]}"'+(' aria-current="true"' if k==locale else '')+f'>{v["name"]}</a></li>' for k,v in LANGS.items())
     page_title=f'{d["app"]}: {c["hero_title"]}' if page=='index' else f'{title} | {d["app"]}'
     return f'''<!doctype html>
-<html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#FFF8F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#221A17" media="(prefers-color-scheme: dark)"><meta name="description" content="{escape(c['hero_body'] if page=='index' else d['desc'],quote=True)}"><title>{escape(page_title)}</title><link rel="icon" href="{BASE}/assets/icon.png"><link rel="apple-touch-icon" href="{BASE}/assets/icon.png"><link rel="stylesheet" href="{BASE}/assets/style.css">{''.join(f'<link rel="alternate" hreflang="{v["lang"]}" href="https://easonchang0115.github.io{url(k,page,prefix)}">' for k,v in LANGS.items())}<link rel="alternate" hreflang="x-default" href="https://easonchang0115.github.io{BASE}/"></head>
+<html lang="{d['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#FFF8F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#221A17" media="(prefers-color-scheme: dark)"><meta name="description" content="{escape(c['hero_body'] if page=='index' else d['desc'],quote=True)}"><title>{escape(page_title)}</title><link rel="icon" href="{BASE}/assets/icon.png"><link rel="apple-touch-icon" href="{BASE}/assets/icon.png"><link rel="stylesheet" href="{BASE}/assets/style.css">{''.join(f'<link rel="alternate" hreflang="{v["lang"]}" href="{SITE}{url(k,page,prefix)}">' for k,v in LANGS.items())}<link rel="alternate" hreflang="x-default" href="{SITE}{BASE}/"></head>
 <body class="{'home-page' if page=='index' else 'reading-page'}"><a class="skip" href="#main">{d['skip']}</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="{home}"><img src="{BASE}/assets/icon.png" width="40" height="40" alt=""><span>{d['app']}</span></a>
 <nav class="main-nav" aria-label="{d['nav']}">{nav}</nav>
@@ -161,7 +164,7 @@ def write(path,text):
 def build():
     for locale,d in LANGS.items():
         for page,path in PAGES.items():
-            body=landing(locale) if page=='index' else markdown((ROOT/'content'/locale/(page+'.md')).read_text())
+            body=landing(locale) if page=='index' else markdown((ROOT/'content'/locale/(page+'.md')).read_text().replace('{{SITE}}',SITE+BASE))
             write(f'{locale}/{path}',render(locale,page,body))
             if page in POLICIES:
                 snapshot=ROOT/f'versions/{DATE}/{locale}/{path}'
@@ -174,6 +177,7 @@ def build():
         version_body+=f'<h2>{version.name}</h2>'+''.join('<h3 lang="'+d['lang']+'">'+d['name']+'</h3><ul>'+''.join(f'<li><a href="{url(locale,page,"/versions/"+version.name)}" lang="{d["lang"]}">{d[page]}</a></li>' for page in POLICIES)+'</ul>' for locale,d in LANGS.items())
     write('versions/index.html',render('en','support',version_body).replace('<h1>Support</h1>','<h1>Policy version history</h1>',1).replace('<title>Support','<title>Policy version history').replace(' aria-current="page"',''))
     write('.nojekyll','')
+    write('CNAME',DOMAIN+'\n')
     print('Built 30 localized pages, language gateway and policy archive.')
 
 if __name__=='__main__':build()

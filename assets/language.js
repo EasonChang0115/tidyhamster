@@ -14,5 +14,5 @@
     return 'en';
   }
   const language = selectLanguage(navigator.languages?.length ? navigator.languages : [navigator.language || 'en']);
-  location.replace(`/tidyhamster/${language}/index.html`);
+  location.replace(`/${language}/index.html`);
 })();
