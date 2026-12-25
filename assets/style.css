@@ -109,11 +109,6 @@ p{margin:0}
 .hero-stage img,.hero-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .is-live .hero-stage picture{visibility:hidden}
 .hero-visual:not(.is-live) canvas{visibility:hidden}
-.hero-toggle{position:absolute;inset-inline-start:0;bottom:0;display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.3rem .95rem .3rem .75rem;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink2);font:inherit;font-size:.9rem;cursor:pointer}
-.hero-toggle[hidden]{display:none}
-.hero-toggle:hover{color:var(--ink);border-color:var(--ink3)}
-.hero-toggle path{display:none}
-.hero-toggle[data-state=pause] .i-pause,.hero-toggle[data-state=play] .i-play,.hero-toggle[data-state=replay] .i-replay{display:inline}
 .phone{width:min(19rem,100%);border:.6rem solid var(--frame);border-radius:2.6rem;overflow:hidden;background:var(--frame);box-shadow:var(--shadow)}
 .phone img{display:block;width:100%;border-radius:2rem}
 .mascot{display:block;height:auto}
@@ -203,7 +198,6 @@ p{margin:0}
 @media (max-width:52rem){
   .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"title" "visual" "copy";gap:1rem;padding-block:1.75rem 2.5rem}
   .hero-visual{margin-inline:0}
-  .hero-visual{padding-bottom:2.5rem}
   .hero .lead{margin-top:.5rem}
   .phone{width:min(16rem,78vw)}
   .feature{grid-template-columns:1fr;gap:2.5rem;padding-block:3rem}

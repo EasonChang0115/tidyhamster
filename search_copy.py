@@ -58,13 +58,13 @@ SHARE = {
     'ko': ('Tidy Hamster', '비슷한 사진은\n가장 좋은 한 장만', '사진은 iPhone 안에만. 출시 예정'),
 }
 
-# Text for the animated picture and its button.
+# Text alternative of the animated picture.
 HERO = {
-    'zh-hant': dict(alt='插圖：散亂的照片正在一支大手機上整理。三張相似的帆船照片排在一起，最清楚的一張打了勾；拿著放大鏡的倉鼠糰糰站在旁邊，前面是放多餘照片的盒子。', pause='暫停動畫', play='繼續播放', replay='再看一次'),
-    'zh-hans': dict(alt='插画：散乱的照片正在一部大手机上整理。三张相似的帆船照片排在一起，最清楚的一张打了勾；拿着放大镜的仓鼠团团站在旁边，前面是放多余照片的盒子。', pause='暂停动画', play='继续播放', replay='再看一次'),
-    'en': dict(alt='Illustration: scattered photos being sorted on a large phone. Three similar sailboat photos sit side by side and the clearest has a check mark. Tuan Tuan the hamster watches with a magnifying glass, next to a box for the extras.', pause='Pause animation', play='Resume animation', replay='Watch again'),
-    'ja': dict(alt='イラスト：散らばった写真を大きなスマホの上で整理しているところ。似たヨットの写真が 3 枚並び、いちばんはっきりした 1 枚にチェックが付いています。横では虫めがねを持ったハムスターのダンダンが見守り、手前には不要な写真を入れる箱があります。', pause='アニメを一時停止', play='アニメを再開', replay='もう一度見る'),
-    'ko': dict(alt='일러스트: 흩어진 사진을 큰 휴대폰 위에서 정리하는 모습. 비슷한 돛단배 사진 세 장이 나란히 있고 가장 선명한 한 장에 체크 표시가 있습니다. 옆에는 돋보기를 든 햄스터 단단이 있고 앞에는 남는 사진을 담는 상자가 있습니다.', pause='애니메이션 일시정지', play='애니메이션 계속', replay='다시 보기'),
+    'zh-hant': '插圖：散亂的照片正在一支大手機上整理。三張相似的帆船照片排在一起，最清楚的一張打了勾；拿著放大鏡的倉鼠糰糰站在旁邊，前面是放多餘照片的盒子。',
+    'zh-hans': '插画：散乱的照片正在一部大手机上整理。三张相似的帆船照片排在一起，最清楚的一张打了勾；拿着放大镜的仓鼠团团站在旁边，前面是放多余照片的盒子。',
+    'en': 'Illustration: scattered photos being sorted on a large phone. Three similar sailboat photos sit side by side and the clearest has a check mark. Tuan Tuan the hamster watches with a magnifying glass, next to a box for the extras.',
+    'ja': 'イラスト：散らばった写真を大きなスマホの上で整理しているところ。似たヨットの写真が 3 枚並び、いちばんはっきりした 1 枚にチェックが付いています。横では虫めがねを持ったハムスターのダンダンが見守り、手前には不要な写真を入れる箱があります。',
+    'ko': '일러스트: 흩어진 사진을 큰 휴대폰 위에서 정리하는 모습. 비슷한 돛단배 사진 세 장이 나란히 있고 가장 선명한 한 장에 체크 표시가 있습니다. 옆에는 돋보기를 든 햄스터 단단이 있고 앞에는 남는 사진을 담는 상자가 있습니다.',
 }
 
 # (question, direct answer, detail). The same text is shown on the page and used in the structured data.

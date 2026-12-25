@@ -28,7 +28,6 @@ for page in root.glob('**/*.html'):
     parser.feed(page.read_text())
 import search_copy  # the share pictures use this text too
 for words in search_copy.SHARE.values(): parser.chars.update(''.join(words))
-for words in search_copy.HERO.values(): parser.chars.update(words['pause'] + words['play'] + words['replay'])
 chars = ''.join(sorted(c for c in parser.chars if c.isprintable())) + '0123456789'
 
 def make(font, out, text):
