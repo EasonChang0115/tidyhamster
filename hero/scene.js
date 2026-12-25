@@ -101,7 +101,7 @@ export function create({ target, poses, scheme = 'light', light = false, maxRati
 
   // Hamster: the App's own artwork, always facing the viewer
   const size = 4.1, hamsterAt = { x: 3.35, y: 0.55 }, hamster = new Group(), looks = {};
-  place(shade(3.3, 1.0, 48, 1), hamsterAt.x + 0.08, hamsterAt.y - 0.02, 0); scene.add(hamster);
+  const under = place(mesh(texture(art.shadow(theme.dim, true), false), 1, 1, 48), hamsterAt.x + 0.06, hamsterAt.y + 0.02, 0); scene.add(hamster);
   for (const k of ['search', 'cheer']) { const m = mesh(texture(poses[k]), size, size, 50); m.position.y = size * 0.375; hamster.add(m); looks[k] = m; }
 
   // Photos
@@ -145,6 +145,7 @@ export function create({ target, poses, scheme = 'light', light = false, maxRati
     if (done) { add(t - 12.3); add(t - 12.95); }
     const poke = (now - hopAt) / 1000; if (poke >= 0 && poke < 0.7) { add(poke); moving = true; }
     hamster.position.set(hamsterAt.x, hamsterAt.y, 0); hamster.quaternion.copy(camera.quaternion);
+    under.scale.set(3.2 - hop * 0.5, 1.15 - hop * 0.2, 1); under.material.uniforms.alpha.value = theme.shade * (1.25 - hop * 0.4);
     hamster.translateY(hop * 0.42); hamster.scale.set(1 + squash * 0.05 - hop * 0.015, 1 - squash * 0.06 + hop * 0.02, 1);
     renderer.render(scene, camera);
     return moving;

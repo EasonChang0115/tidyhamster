@@ -20,7 +20,7 @@ try {
       *{margin:0;font-weight:400}body{width:1200px;height:630px;background:#FFF8F1;color:#3D2C29;font-family:${key === 'ja' ? 'L' : 'H'},'Hiragino Maru Gothic ProN','Apple SD Gothic Neo','PingFang TC',sans-serif;position:relative;overflow:hidden}
       .art{position:absolute;right:-6px;top:22px;width:680px}.text{position:absolute;left:64px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center}
       .brand{display:flex;align-items:center;gap:16px;font-size:32px;margin-bottom:34px}.brand img{width:64px;border-radius:16px}
-      h1{font-size:${{ en: 53, ko: 52, ja: 48 }[key] ?? 56}px;line-height:1.35;white-space:pre-line}p{margin-top:28px;font-size:25px;color:#5E4B46;line-height:1.5}
+      h1{font-size:${{ en: 49, ko: 52, ja: 48 }[key] ?? 56}px;line-height:1.35;white-space:pre-line}p{margin-top:28px;font-size:25px;color:#5E4B46;line-height:1.5}
     </style><img class="art" src="${still}"><div class="text"><div class="brand"><img src="${icon}">${name}</div><h1>${line}</h1><p>${note}</p></div></html>`);
     await page.evaluate(() => document.fonts.ready);
     await writeFile(path.join(root, `assets/og/${key}.jpg`), await page.screenshot({ type: 'jpeg', quality: 86 }));

@@ -53,7 +53,7 @@ META = {
 SHARE = {
     'zh-hant': ('糰糰整理', '相似的留一張，\n相簿慢慢變乾淨', '照片不上傳　iPhone 版即將上架'),
     'zh-hans': ('团团整理', '相似的留一张，\n相册慢慢变清爽', '照片不上传　iPhone 版即将上架'),
-    'en': ('Tidy Hamster', 'Keep the best shot.\nClear the rest.', 'Photos stay on your iPhone. Coming soon.'),
+    'en': ('Tidy Hamster', 'Keep the best shot.\nClear the rest.', 'Nothing is uploaded. Coming soon.'),
     'ja': ('Tidy Hamster', '似た写真は\nいちばんの1枚だけ', '写真はアップロードしません　近日公開'),
     'ko': ('Tidy Hamster', '비슷한 사진은\n가장 좋은 한 장만', '사진은 iPhone 안에만. 출시 예정'),
 }

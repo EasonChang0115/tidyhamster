@@ -119,8 +119,8 @@ export function check(px) {
   g.lineWidth = px * 0.1; g.beginPath(); g.moveTo(px * 0.32, px * 0.52); g.lineTo(px * 0.45, px * 0.65); g.lineTo(px * 0.69, px * 0.38); g.stroke();
   return c;
 }
-export function shadow([red, green, blue]) { // soft rounded rectangle
+export function shadow([red, green, blue], round = false) { // soft rounded rectangle, or a soft disc
   const c = canvas(64, 64), g = c.getContext('2d'), d = g.createImageData(64, 64);
-  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const e = (a) => { const t = Math.min(1, Math.max(0, (1 - Math.abs(a / 31.5 - 1)) / 0.3)); return t * t * (3 - 2 * t); }; const i = (y * 64 + x) * 4; d.data[i] = red; d.data[i + 1] = green; d.data[i + 2] = blue; d.data[i + 3] = 255 * e(x) * e(y); }
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const e = (a) => { const t = Math.min(1, Math.max(0, (1 - Math.abs(a / 31.5 - 1)) / (round ? 0.6 : 0.3))); return t * t * (3 - 2 * t); }; const i = (y * 64 + x) * 4; d.data[i] = red; d.data[i + 1] = green; d.data[i + 2] = blue; d.data[i + 3] = 255 * (round ? e(31.5 + Math.min(31.5, Math.hypot(x - 31.5, y - 31.5))) : e(x) * e(y)); }
   g.putImageData(d, 0, 0); return c;
 }
