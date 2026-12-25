@@ -6,7 +6,7 @@ Website: https://tidyhamster.haolit.net/
 
 ## Stable URLs
 
-The root `https://tidyhamster.haolit.net/` picks a language from the browser (Traditional Chinese, Simplified Chinese, English, Japanese or Korean; English when no match). Each language directory (`zh-hant`, `zh-hans`, `en`, `ja`, `ko`) permanently provides:
+The root `https://tidyhamster.haolit.net/` is a short five-language page that search engines and AI assistants can read; for visitors it picks a language from the browser (Traditional Chinese, Simplified Chinese, English, Japanese or Korean; English when no match). Each language directory (`zh-hant`, `zh-hans`, `en`, `ja`, `ko`) permanently provides:
 
 - `/{language}/index.html` – App landing page (features, privacy, pricing, FAQ, download)
 - `/{language}/support.html`
@@ -22,19 +22,23 @@ All paths are relative to the domain root. The former address `https://easonchan
 - `content/{language}/*.md` – reviewed public policy and support text.
 - `site_copy.py` – landing-page copy, prices and `APP_STORE_URL`.
 - `build.py` – generates every page and `CNAME`; `DOMAIN` is the only place the public domain is set (write `{{SITE}}` in `content/`); `check.py` validates links, languages, headings, images and that no internal notes were published.
+- `search_copy.py` – page titles, descriptions, home-page questions and answers, share-picture text and hero text for each language. `build.py` turns them into the visible page, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt`.
+- `hero/` – source of the home-page animation (three.js, pinned in `package-lock.json`). `cd hero && npm ci && npm run build` writes `assets/hero/`; `npm run share` redraws `assets/og/`. All photos in it are drawings made in `hero/art.js`.
 - `fonts.py` – subsets the App’s Huninn and Nunito fonts to the characters the pages use (needs `pip install fonttools brotli`).
 - `assets/` – stylesheet, App icon, 糰糰 poses (background removed), App screenshots, official Apple badges, fonts and OFL licenses.
 
 ## Maintain and publish
 
 1. Finalize policy changes in `photo-cleaner/docs/legal` first and confirm real release behavior, providers and retention. Never publish its README, checklist or EU-only fields.
-2. Update `content/{language}/` keeping all five versions aligned. App names: 糰糰整理 / 团团整理 / Tidy Hamster; mascot: 糰糰 / 团团 / Dandan / ダンダン / 단단.
+2. Update `content/{language}/` keeping all five versions aligned. App names: 糰糰整理 / 团团整理 / Tidy Hamster; mascot: 糰糰 / 团团 / Tuan Tuan / ダンダン / 단단.
 3. For a new policy version update `DATE` in `build.py`. Snapshots in `versions/{date}/` are never replaced; their policy text stays as published, and only technical paths (assets, navigation, `hreflang`) may follow a domain move. A change of address alone is not a new policy version.
 4. Run `python3 build.py`, then `python3 fonts.py <photo-cleaner>/assets/fonts` if text changed, then `python3 check.py`. Generated HTML is committed; Pages publishes the `main` root with `.nojekyll`.
 5. After pushing, check every URL above returns HTTPS 200.
 
 ## At App Store launch
 
+- In `search_copy.py` update every text that says the App is not out yet (`META`, `SHARE`, `FAQ`), set `SITE_UPDATED` in `build.py`, and update the MobileApplication data.
+- Retake the App screenshots: the daily allowance label was removed from `*-swipe.webp` because the allowance is now 30 deletions and 3 groups of similar photos a day.
 - Set `APP_STORE_URL` in `site_copy.py`; the badge then links to the App Store and the “coming soon” line disappears.
 - Prices on the landing page are base prices (US$1.99 / US$9.99 / US$19.99; Taiwan NT$60 / NT$300 / NT$590). Recheck them against App Store Connect.
 - Screenshots: Simplified Chinese reuses the Traditional Chinese App screens; Japanese and Korean reuse the English screens until the App ships those languages. Replace `assets/shots/` per language when available (600 px wide WebP from the simulator).

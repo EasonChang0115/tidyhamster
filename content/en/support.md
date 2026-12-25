@@ -1,4 +1,4 @@
-Organize your library with Dandan. If you need a hand, contact us.
+Organize your library with Tuan Tuan. If you need a hand, contact us.
 
 ### How do I restore purchases?
 

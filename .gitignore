@@ -1,3 +1,5 @@
 __pycache__/
 .DS_Store
 .taste-skill/
+hero/node_modules
+hero/frames/
