@@ -1,4 +1,4 @@
-The initial release is simultaneous worldwide, excluding the European Union.
+The first release is for iPhone only and is not offered in mainland China or the European Union.
 
 ### Aim and scope
 
@@ -6,7 +6,7 @@ We want Tidy Hamster's organization, AI review, deletion/restoration, paywall, p
 
 ### Current status and limitations
 
-The App is in development. **A full conformance assessment has not been completed; we do not claim WCAG 2.2 AA conformance.** This statement is not certification or proof of EAA compliance. The following areas have not completed comprehensive manual validation and may contain barriers:
+The App includes VoiceOver labels and actions, buttons as an alternative to swiping, larger text, dark mode and reduced motion. **We have not yet tested every task on physical devices or completed a full conformance assessment, so we do not claim full WCAG 2.2 AA conformance.** This statement is not certification or proof of EAA compliance. The following areas have not completed comprehensive manual validation and may contain barriers:
 
 - VoiceOver/TalkBack photo descriptions, control roles, selection states, focus order and dialog focus management.
 - Button alternatives for all swipes, batch selection, undo and confirmation of destructive actions.
@@ -15,7 +15,7 @@ The App is in development. **A full conformance assessment has not been complete
 - Reduced motion, no flashing or animation-only results, and suitable progress/error announcements.
 - Accessible legal documents, external payment/refund links and support. Platforms supply system/store screens; we still help find alternatives when barriers arise.
 
-Manual test record: As of 2026-12-21, no complete manual accessibility assessment or full device/OS test matrix is available. Unresolved issues, affected tasks, workarounds and planned fixes: The screen-reader, enlarged-text, contrast and focus flows listed above are not fully verified. Email us for written help or alternative steps; no remediation date is promised.
+Manual test record: As of 2026-12-25, no complete manual accessibility assessment or full device/OS test matrix is available. Unresolved issues, affected tasks, workarounds and planned fixes: The screen-reader, enlarged-text, contrast and focus flows listed above are not fully verified. Email us for written help or alternative steps; no remediation date is promised.
 
 ### Feedback and assistance
 

@@ -1,4 +1,4 @@
-The initial release is simultaneous worldwide, excluding the European Union.
+The first release is for iPhone only and is not offered in mainland China or the European Union.
 
 ### 1. Cancellation and refunds are separate
 
