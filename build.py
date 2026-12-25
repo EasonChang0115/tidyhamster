@@ -82,7 +82,7 @@ def badge(locale, size='large'):
     return f'<div class="badge-soon">{img}<p class="soon"><strong>{c["soon"]}</strong><br>{c["android"]}</p></div>'
 
 def phone(locale, shot, alt, eager=False):
-    s=site_copy.SHOTS[locale]
+    s=locale if (ROOT/f'assets/shots/{locale}-{shot}.webp').exists() else site_copy.SHOTS[locale]
     loading='fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<div class="phone"><img src="{BASE}/assets/shots/{s}-{shot}.webp" width="600" height="1305" alt="{escape(alt,quote=True)}" {loading}></div>'
 

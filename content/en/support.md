@@ -2,7 +2,7 @@ Organize your library with Tuan Tuan. If you need a hand, contact us.
 
 ### How do I restore purchases?
 
-Sign in to the Apple/Google store account used for the original purchase. In the App, choose Settings → Restore Purchases, or Restore Purchases on the subscription page, with an internet connection. No App account is needed. If nothing is found or restoration fails, check the platform, store account and order status, then retry. Lifetime purchases do not transfer between iOS and Android; they require separate purchases and can only be restored on the original platform. Do not purchase again to try to fix a restoration issue; email us for help.
+Sign in to the Apple/Google store account used for the original purchase. In the App, choose Me → Settings → Restore purchases, or Restore purchases on the subscription page, with an internet connection. No App account is needed. If nothing is found or restoration fails, check the platform, store account and order status, then retry. Lifetime purchases do not transfer between iOS and Android; they require separate purchases and can only be restored on the original platform. Do not purchase again to try to fix a restoration issue; email us for help.
 
 ### How do I cancel a subscription?
 

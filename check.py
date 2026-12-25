@@ -58,6 +58,8 @@ for p in files:
 # Search and answer engines
 heads=set()
 OLD_QUOTA=r'50 張|50 张|50 swipes|50 a day|50 枚|50장|20 張|20 张|20 photo|20 a day|those 20|20 枚|20장'
+# Names and paths that no longer match the App
+OLD_NAMES=r'暫時性照片|临时照片|ブレた写真|似た写真|흐린 사진|「設定 → 恢復購買|“设置 → 恢复购买|choose Settings → Restore'
 CLAIMS=r'aggregateRating|"review"|downloadUrl|installUrl|ratingValue|apps\.apple\.com/[a-z]{2}/app'
 for locale in build.LANGS:
     for page in build.PAGES:
@@ -80,6 +82,7 @@ for locale in build.LANGS:
                 for v in n:refs(v)
         refs(graph)
         assert not re.search(OLD_QUOTA,text),(p,'old free allowance')
+        if page in ('index','support'): assert not re.search(OLD_NAMES,text),(p,'name or path that the App no longer uses')
         if page=='index':
             assert not re.search(CLAIMS,text) or site_copy.APP_STORE_URL,(p,'claim that is not true before launch')
             body=unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>','',text.split('<body')[1],flags=re.S))); flat=re.sub(r'\s+','',body)
