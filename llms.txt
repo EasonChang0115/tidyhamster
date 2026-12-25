@@ -1,0 +1,107 @@
+# Tidy Hamster (糰糰整理, 团团整理)
+
+> Tidy Hamster is a photo cleaner for iPhone. It finds similar shots, blurry photos and screenshots, and you decide what to keep or delete. Analysis runs on the phone and photos are never uploaded. Not released yet: it is coming soon to the App Store.
+
+Last updated 2026-12-25. The mascot is a hamster called Tuan Tuan (糰糰, 团团, ダンダン, 단단).
+
+## Home pages
+
+- [繁體中文: 糰糰整理](https://tidyhamster.haolit.net/zh-hant/index.html): iPhone 相簿整理 App，照片不上傳、不用帳號。糰糰先找出相似、模糊的照片和截圖，留下或刪除由你決定。即將在 App Store 上架。
+- [简体中文: 团团整理](https://tidyhamster.haolit.net/zh-hans/index.html): 相册越来越乱？团团整理在 iPhone 本机找出相似、模糊的照片和截图，不上传，也不用注册。留哪张、删哪张，你说了算。即将上架 App Store。
+- [English: Tidy Hamster](https://tidyhamster.haolit.net/en/index.html): An iPhone photo cleaner that works on your phone. It finds similar shots, blurry photos and old screenshots, and you decide what goes. No uploads, no account. Coming soon.
+- [日本語: Tidy Hamster](https://tidyhamster.haolit.net/ja/index.html): 写真をアップロードせず、iPhone の中だけで整理できるアプリです。似ている写真やぼやけた写真、不要なスクショを見つけて、残すかどうかはあなたが決めます。App Store で近日公開。
+- [한국어: Tidy Hamster](https://tidyhamster.haolit.net/ko/index.html): 사진을 업로드하지 않고 iPhone 안에서 정리하는 앱입니다. 비슷한 사진과 흐릿한 사진, 오래된 스크린샷을 찾아 드리고 삭제는 직접 결정합니다. App Store 출시 예정.
+
+## Policies and support
+
+- [Support](https://tidyhamster.haolit.net/en/support.html): Restore Pro on a new iPhone, cancel a subscription, or find out where a deleted photo went. Answers to common questions and our email address.
+- [Terms of Service](https://tidyhamster.haolit.net/en/legal/terms.html): The rules for using Tidy Hamster: what deleting a photo means, the limits of AI suggestions, and how the free plan, subscriptions and lifetime purchase work.
+- [Privacy Policy](https://tidyhamster.haolit.net/en/legal/privacy.html): Tidy Hamster never uploads your photos, thumbnails or recognized text. See what the App reads on your device, what a purchase involves and the rights you have.
+- [Refund Policy](https://tidyhamster.haolit.net/en/legal/refund.html): How to cancel a monthly or yearly plan, when to cancel a free trial, and how to ask Apple for a refund on a subscription or lifetime purchase.
+- [Accessibility Statement](https://tidyhamster.haolit.net/en/legal/accessibility.html): Our accessibility goals for Tidy Hamster, what has not been fully tested yet and how to tell us about a barrier.
+
+The Traditional Chinese version of each policy prevails over translations.
+
+## Questions and answers
+
+### What does Tidy Hamster do?
+
+Tidy Hamster is a photo cleaner for iPhone. It finds similar shots, blurry photos and screenshots, and you decide what to keep or delete. Swipe through photos one at a time, or start with a group the App has found. It scans while the App is open, pauses when you leave and picks up when you come back.
+
+### Does Tidy Hamster upload my photos?
+
+No. Your photos, thumbnails, recognized text and analysis results stay on your phone, and they are never used to train a model. You don’t need an account. The App Store and RevenueCat handle purchases and Pro access, which needs a connection but never sends photos. If you have turned on iCloud Photos yourself, iOS syncs your library under your own settings. When an original isn’t on your phone, iOS may download it from iCloud as you view it. If you open a photo’s info, iOS sends the coordinates saved in it to Apple to look up the place name.
+
+### Can I get a photo back if I delete it by mistake?
+
+Yes, at any time before you confirm. After that, you can usually recover it from Recently Deleted in the iPhone Photos app. Photos you choose to delete wait in the App trash and are still in your library. Once you confirm, iOS deletes them and normally keeps them in Recently Deleted for 30 days, under its own rules. The App is not a backup, so back up photos that matter.
+
+### Will it delete photos on its own?
+
+No. The App only makes suggestions, and nothing is deleted until you confirm. After you confirm in the App, iOS asks you once more before removing anything from your library.
+
+### What do I get for free?
+
+You can use every tidying feature, with 3 groups of similar photos and 30 photo deletions a day. Swiping, similar photos, blurry photos, screenshots and temporary photos all share those 30 deletions. Looking, keeping, favoriting, saving for later and moving photos to the App trash don’t use up deletions. Only a confirmed deletion from your library does, and both limits start over the next day.
+
+### How much does Pro cost?
+
+Pro is US$1.99 a month, US$9.99 a year or US$19.99 once for lifetime access. Pro removes both daily limits: similar photo groups and deletions. The yearly plan has a 7-day free trial for eligible users; the monthly plan and lifetime purchase do not. The App Store checkout shows the final price in your currency.
+
+### Which phones does it work on? Is there an Android version?
+
+The first release is for iPhones with iOS 15.5 or later. An Android version will come later. The App is available in English, Traditional Chinese, Simplified Chinese, Japanese and Korean. The App Store page will list the final requirements at launch.
+
+### Can I download it now?
+
+Not yet. Tidy Hamster is coming soon to the App Store. The first launch does not include the European Union. This page will link to the download once it is out.
+
+### I got a new iPhone. Do I need to buy Pro again?
+
+No. Sign in with the Apple Account you purchased with and choose Me → Settings → Restore purchases in the App.
+
+### How do I cancel my subscription?
+
+On your iPhone, open Settings → your name → Subscriptions, choose Tidy Hamster and cancel. Deleting the App does not cancel a subscription. Cancel a free trial at least 24 hours before it ends.
+
+## 常見問題（繁體中文）
+
+### 糰糰整理是做什麼的？
+
+糰糰整理（Tidy Hamster）是 iPhone 的相簿整理 App。它會找出相似、模糊的照片和截圖，由你決定留下或刪除。 你可以一張一張滑動決定，也可以從分好的類別開始看。掃描在 App 開著時進行，離開會暫停，回來再接著做。
+
+### 照片會上傳嗎？
+
+不會。照片、縮圖、辨識出的文字和分析結果都留在你的手機上，也不會拿去訓練模型。 不需要註冊帳號。購買和 Pro 資格由 App Store 與 RevenueCat 處理，需要連線，但不會傳送照片。如果你自己開啟了 iCloud 照片，同步由 iOS 依你的設定處理；原檔不在手機上時，看照片可能會由 iOS 從 iCloud 下載。打開照片資訊時，iOS 會用照片裡的拍攝座標向 Apple 查地名。
+
+### 刪錯照片救得回來嗎？
+
+確認刪除前都可以反悔；確認之後，通常還能在 iPhone「照片」的「最近刪除」裡復原。 要刪的照片會先放進 App 垃圾桶，這時照片還在相簿裡，隨時能取消。確認後由 iOS 刪除，一般會在「最近刪除」保留 30 天，實際依系統規則而定。App 本身不是備份，重要的照片請先備份。
+
+### App 會自己刪照片嗎？
+
+不會。糰糰只提供建議，每一次刪除都要由你確認。 你在 App 裡確認之後，iOS 也會再問一次，同意了才會從相簿刪除。
+
+### 免費版可以用哪些功能？
+
+每種整理功能都能用，每天可以看 3 組相似照片、從相簿刪除 30 張照片。 滑動整理、相似照片、模糊照片、截圖和臨時用途共用這 30 張。看照片、保留、收藏、稍後再看和放進 App 垃圾桶都不扣刪除額度，只有確認從相簿刪除才會計入。隔天會重新計算。
+
+### Pro 要多少錢？
+
+台灣參考價為每月 NT$60、每年 NT$300，或一次付清 NT$590 終身使用。基準價格是 US$1.99、US$9.99 和 US$19.99。 Pro 的相似照片組數和刪除張數都不限。年方案提供符合資格的人 7 天免費試用，月方案和終身買斷沒有試用。實際金額以 App Store 結帳畫面為準。
+
+### 支援哪些手機？Android 可以用嗎？
+
+第一個版本支援 iOS 15.5 以上的 iPhone。Android 版之後才會推出。 App 介面有繁體中文、簡體中文、英文、日文和韓文。正式的系統需求以上架後的 App Store 頁面為準。
+
+### 現在可以下載了嗎？
+
+還不行，糰糰整理即將在 App Store 上架。 第一波上架不包含歐盟地區。上架後，這個頁面會放上下載連結。
+
+### 換手機了，Pro 怎麼辦？
+
+用原本購買的 Apple 帳號登入，在 App 的「我的 → 設定 → 恢復購買」就能恢復，不用再買一次。
+
+### 要怎麼取消訂閱？
+
+在 iPhone 的「設定 → 你的名字 → 訂閱項目」選擇糰糰整理並取消。 只刪除 App 不會取消訂閱。免費試用請在到期至少 24 小時前取消。

@@ -24,8 +24,11 @@ class Text(HTMLParser):
 
 parser = Text()
 for page in root.glob('**/*.html'):
-    if any(part.startswith('.') for part in page.relative_to(root).parts): continue
+    if any(part.startswith('.') or part=='node_modules' for part in page.relative_to(root).parts): continue
     parser.feed(page.read_text())
+import search_copy  # the share pictures use this text too
+for words in search_copy.SHARE.values(): parser.chars.update(''.join(words))
+for words in search_copy.HERO.values(): parser.chars.update(words['pause'] + words['play'] + words['replay'])
 chars = ''.join(sorted(c for c in parser.chars if c.isprintable())) + '0123456789'
 
 def make(font, out, text):
