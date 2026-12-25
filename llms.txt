@@ -2,7 +2,7 @@
 
 > Tidy Hamster is a photo cleaner for iPhone. It finds similar shots, blurry photos and screenshots, and you decide what to keep or delete. Analysis runs on the phone and photos are never uploaded. Not released yet: it is coming soon to the App Store.
 
-Last updated 2026-12-25. The mascot is a hamster called Tuan Tuan (糰糰, 团团, ダンダン, 단단).
+Last updated 2026-12-26. The mascot is a hamster called Tuan Tuan (糰糰, 团团, ダンダン, 단단).
 
 ## Home pages
 
@@ -54,7 +54,7 @@ The first release is for iPhones with iOS 15.5 or later. An Android version will
 
 ### Can I download it now?
 
-Not yet. Tidy Hamster is coming soon to the App Store. The first launch does not include the European Union. This page will link to the download once it is out.
+Not yet. Tidy Hamster is coming soon to the App Store. The first launch is for iPhone only and does not include mainland China or the European Union. This page will link to the download once it is out.
 
 ### I got a new iPhone. Do I need to buy Pro again?
 
@@ -96,7 +96,7 @@ On your iPhone, open Settings → your name → Subscriptions, choose Tidy Hamst
 
 ### 現在可以下載了嗎？
 
-還不行，糰糰整理即將在 App Store 上架。 第一波上架不包含歐盟地區。上架後，這個頁面會放上下載連結。
+還不行，糰糰整理即將在 App Store 上架。 第一波只有 iPhone 版，不包含中國大陸與歐盟地區。上架後，這個頁面會放上下載連結。
 
 ### 換手機了，Pro 怎麼辦？
 
