@@ -80,7 +80,7 @@ def badge(locale, size='large'):
     img=f'<img class="badge badge-{size}" src="{BASE}/assets/badges/{b}.svg" width="{150 if size=="large" else 120}" height="{50 if size=="large" else 40}" alt="{escape(c["badge_alt"],quote=True)}">'
     if site_copy.APP_STORE_URL:
         return f'<a class="badge-link" href="{escape(site_copy.APP_STORE_URL,quote=True)}">{img}</a>'
-    return f'<div class="badge-soon">{img}<p class="soon"><strong>{c["soon"]}</strong><br>{c["android"]}</p></div>'
+    return f'<div class="badge-soon">{img}<p class="soon"><strong>{c["soon"]}</strong></p></div>'
 
 def phone(locale, shot, alt, eager=False):
     s=locale if (ROOT/f'assets/shots/{locale}-{shot}.webp').exists() else site_copy.SHOTS[locale]

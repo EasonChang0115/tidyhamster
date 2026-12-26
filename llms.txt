@@ -48,13 +48,13 @@ You can use every tidying feature, with 3 groups of similar photos and 30 photo 
 
 Pro is US$1.99 a month, US$9.99 a year or US$19.99 once for lifetime access. Pro removes both daily limits: similar photo groups and deletions. The yearly plan has a 7-day free trial for eligible users; the monthly plan and lifetime purchase do not. The App Store checkout shows the final price in your currency.
 
-### Which phones does it work on? Is there an Android version?
+### Which phones does it work on?
 
-The first release is for iPhones with iOS 15.5 or later. An Android version will come later. The App is available in English, Traditional Chinese, Simplified Chinese, Japanese and Korean. The App Store page will list the final requirements at launch.
+Any iPhone with iOS 15.5 or later. The App is available in English, Traditional Chinese, Simplified Chinese, Japanese and Korean. The App Store page will list the final requirements at launch.
 
 ### Can I download it now?
 
-Not yet. Tidy Hamster is coming soon to the App Store. The first launch is for iPhone only and does not include mainland China or the European Union. This page will link to the download once it is out.
+Not yet. Tidy Hamster is coming soon to the App Store. The first launch does not include mainland China or the European Union. This page will link to the download once it is out.
 
 ### I got a new iPhone. Do I need to buy Pro again?
 
@@ -90,13 +90,13 @@ On your iPhone, open Settings → your name → Subscriptions, choose Tidy Hamst
 
 台灣參考價為每月 NT$60、每年 NT$300，或一次付清 NT$590 終身使用。基準價格是 US$1.99、US$9.99 和 US$19.99。 Pro 的相似照片組數和刪除張數都不限。年方案提供符合資格的人 7 天免費試用，月方案和終身買斷沒有試用。實際金額以 App Store 結帳畫面為準。
 
-### 支援哪些手機？Android 可以用嗎？
+### 支援哪些手機？
 
-第一個版本支援 iOS 15.5 以上的 iPhone。Android 版之後才會推出。 App 介面有繁體中文、簡體中文、英文、日文和韓文。正式的系統需求以上架後的 App Store 頁面為準。
+支援 iOS 15.5 以上的 iPhone。 App 介面有繁體中文、簡體中文、英文、日文和韓文。正式的系統需求以上架後的 App Store 頁面為準。
 
 ### 現在可以下載了嗎？
 
-還不行，糰糰整理即將在 App Store 上架。 第一波只有 iPhone 版，不包含中國大陸與歐盟地區。上架後，這個頁面會放上下載連結。
+還不行，糰糰整理即將在 App Store 上架。 第一波不含中國大陸與歐盟地區。上架後，這個頁面會放上下載連結。
 
 ### 換手機了，Pro 怎麼辦？
 
