@@ -25,10 +25,16 @@ class Page(HTMLParser):
 root=Path(__file__).resolve().parent
 errors=[];files=list(root.glob('**/*.html'))
 files=[p for p in files if not any(part.startswith('.') or part=='node_modules' for part in p.relative_to(root).parts)]
+APP_STORE='https://apps.apple.com/app/id6852084271'
+UNRELEASED=r'即將|即将|coming\s+soon|not released yet|once it launches|近日公開|準備中|准备中|公開されたら|출시 예정|출시되면|출시를 준비'
+assert site_copy.APP_STORE_URL==APP_STORE,'universal App Store URL'
 for p in files:
     text=p.read_text(); page=Page();page.feed(text)
     assert page.h1==1,(p,'one h1 required')
     assert page.lang,(p,'lang required')
+    assert not re.search(UNRELEASED,text,re.I),(p,'unreleased status')
+    assert not re.search(r'href\s*=\s*[\"\']\s*[\"\']',text,re.I),(p,'empty link')
+    if p!=root/'index.html':assert APP_STORE in page.links,(p,'App Store download navigation')
     assert not re.search(r'\{\{|\}\}|in-app-checklist|README\.md|老闆|發布前編輯|未來上歐盟|Draft —|Internal release gate',re.sub(r'<script type="application/ld\+json">.*?</script>','',text,flags=re.S)),(p,'unpublished content')
     for a in page.images:assert all(k in a for k in ['width','height','alt']),(p,'image dimensions/alternative required')
     for link in page.links:
@@ -85,6 +91,10 @@ for locale in build.LANGS:
         if page in ('index','support'): assert not re.search(OLD_NAMES,text),(p,'name or path that the App no longer uses')
         if page=='index':
             assert not re.search(CLAIMS,text) or site_copy.APP_STORE_URL,(p,'claim that is not true before launch')
+            assert len(re.findall(r'<a class="badge-link" href="'+re.escape(APP_STORE)+'">',text))==2,(p,'two clickable App Store badges')
+            app=next(n for n in graph if n['@type']=='MobileApplication')
+            assert app['downloadUrl']==APP_STORE and app['softwareVersion']=='1.0' and app['creativeWorkStatus']==site_copy.COPY[locale]['status'],(p,'release metadata')
+            assert not re.search(r'Android|Google Play',text),(p,'iPhone landing page')
             body=unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>','',text.split('<body')[1],flags=re.S))); flat=re.sub(r'\s+','',body)
             questions=next(n for n in graph if n['@type']=='FAQPage')['mainEntity']; assert len(questions)>=6
             for q in questions:
@@ -102,6 +112,8 @@ for loc in locs:
     path=loc.removeprefix(build.SITE+build.BASE); dest=root/path.lstrip('/')
     assert (dest/'index.html' if path.endswith('/') else dest).exists(),loc
 robots=(root/'robots.txt').read_text(); assert 'Disallow' not in robots and f'Sitemap: {build.SITE}{build.BASE}/sitemap.xml' in robots
+assert not re.search(UNRELEASED,(root/'llms.txt').read_text(),re.I),'llms.txt release status'
+for copy in search_copy.SHARE.values():assert not re.search(UNRELEASED,' '.join(copy),re.I),'share picture release status'
 for link in re.findall(r'\]\((https://[^)]+)\)',(root/'llms.txt').read_text()):assert link in locs,link
 gate=(root/'index.html').read_text(); assert 'noindex' not in gate and all(build.url(k,'index') in gate for k in build.LANGS)
 assert (root/'assets/hero/LICENSE-three.txt').exists() and 'http' not in (root/'assets/hero/hero.js').read_text(),'three.js license; no outside requests'

@@ -1,16 +1,16 @@
 # Tidy Hamster (糰糰整理, 团团整理)
 
-> Tidy Hamster is a photo cleaner for iPhone. It finds similar shots, blurry photos and screenshots, and you decide what to keep or delete. Analysis runs on the phone and photos are never uploaded. Not released yet: it is coming soon to the App Store.
+> Tidy Hamster is a photo cleaner for iPhone. It finds similar shots, blurry photos and screenshots, and you decide what to keep or delete. Analysis runs on the phone and photos are never uploaded. Version 1.0 is available on the App Store: https://apps.apple.com/app/id6852084271.
 
-Last updated 2026-12-26. The mascot is a hamster called Tuan Tuan (糰糰, 团团, ダンダン, 단단).
+Last updated 2026-12-30. The mascot is a hamster called Tuan Tuan (糰糰, 团团, ダンダン, 단단).
 
 ## Home pages
 
-- [繁體中文: 糰糰整理](https://tidyhamster.haolit.net/zh-hant/index.html): iPhone 相簿整理 App，照片不上傳、不用帳號。糰糰先找出相似、模糊的照片和截圖，留下或刪除由你決定。即將在 App Store 上架。
-- [简体中文: 团团整理](https://tidyhamster.haolit.net/zh-hans/index.html): 相册越来越乱？团团整理在 iPhone 本机找出相似、模糊的照片和截图，不上传，也不用注册。留哪张、删哪张，你说了算。即将上架 App Store。
-- [English: Tidy Hamster](https://tidyhamster.haolit.net/en/index.html): An iPhone photo cleaner that works on your phone. It finds similar shots, blurry photos and old screenshots, and you decide what goes. No uploads, no account. Coming soon.
-- [日本語: Tidy Hamster](https://tidyhamster.haolit.net/ja/index.html): 写真をアップロードせず、iPhone の中だけで整理できるアプリです。似ている写真やぼやけた写真、不要なスクショを見つけて、残すかどうかはあなたが決めます。App Store で近日公開。
-- [한국어: Tidy Hamster](https://tidyhamster.haolit.net/ko/index.html): 사진을 업로드하지 않고 iPhone 안에서 정리하는 앱입니다. 비슷한 사진과 흐릿한 사진, 오래된 스크린샷을 찾아 드리고 삭제는 직접 결정합니다. App Store 출시 예정.
+- [繁體中文: 糰糰整理](https://tidyhamster.haolit.net/zh-hant/index.html): iPhone 相簿整理 App，照片不上傳、不用帳號。糰糰先找出相似、模糊的照片和截圖，留下或刪除由你決定。已在 App Store 上架。
+- [简体中文: 团团整理](https://tidyhamster.haolit.net/zh-hans/index.html): 相册越来越乱？团团整理在 iPhone 本机找出相似、模糊的照片和截图，不上传，也不用注册。留哪张、删哪张，你说了算。已在 App Store 上架。
+- [English: Tidy Hamster](https://tidyhamster.haolit.net/en/index.html): Clean up similar shots, blurry photos and screenshots on your iPhone. You decide what goes. No uploads, no account. Available on the App Store.
+- [日本語: Tidy Hamster](https://tidyhamster.haolit.net/ja/index.html): 写真をアップロードせず、iPhone の中だけで整理できるアプリです。似ている写真やぼやけた写真、不要なスクショを見つけて、残すかどうかはあなたが決めます。App Store で配信中。
+- [한국어: Tidy Hamster](https://tidyhamster.haolit.net/ko/index.html): 사진을 업로드하지 않고 iPhone 안에서 정리하는 앱입니다. 비슷한 사진과 흐릿한 사진, 오래된 스크린샷을 찾아 드리고 삭제는 직접 결정합니다. App Store에서 다운로드하세요.
 
 ## Policies and support
 
@@ -50,11 +50,11 @@ Pro is US$1.99 a month, US$9.99 a year or US$19.99 once for lifetime access. Pro
 
 ### Which phones does it work on?
 
-Any iPhone with iOS 15.5 or later. The App is available in English, Traditional Chinese, Simplified Chinese, Japanese and Korean. The App Store page will list the final requirements at launch.
+Any iPhone with iOS 15.5 or later. The App is available in English, Traditional Chinese, Simplified Chinese, Japanese and Korean. See the App Store page for the full requirements.
 
 ### Can I download it now?
 
-Not yet. Tidy Hamster is coming soon to the App Store. The first launch does not include mainland China or the European Union. This page will link to the download once it is out.
+Yes. Tidy Hamster 1.0 is available on the App Store. Use the App Store button on this page to download it. The initial release does not include mainland China or the European Union.
 
 ### I got a new iPhone. Do I need to buy Pro again?
 
@@ -92,11 +92,11 @@ On your iPhone, open Settings → your name → Subscriptions, choose Tidy Hamst
 
 ### 支援哪些手機？
 
-支援 iOS 15.5 以上的 iPhone。 App 介面有繁體中文、簡體中文、英文、日文和韓文。正式的系統需求以上架後的 App Store 頁面為準。
+支援 iOS 15.5 以上的 iPhone。 App 介面有繁體中文、簡體中文、英文、日文和韓文。完整系統需求以 App Store 頁面為準。
 
 ### 現在可以下載了嗎？
 
-還不行，糰糰整理即將在 App Store 上架。 第一波不含中國大陸與歐盟地區。上架後，這個頁面會放上下載連結。
+可以，糰糰整理 1.0 已在 App Store 上架。 點選本頁的 App Store 按鈕即可下載。首發不含中國大陸與歐盟地區。
 
 ### 換手機了，Pro 怎麼辦？
 

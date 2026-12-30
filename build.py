@@ -14,7 +14,7 @@ DOMAIN = 'tidyhamster.haolit.net'
 SITE = f'https://{DOMAIN}'
 BASE = ''  # path prefix; the custom domain serves the site from its root
 DATE = '2026-12-26'  # policy version
-SITE_UPDATED = '2026-12-26'  # last change to the home and support pages, used in sitemap.xml
+SITE_UPDATED = '2026-12-30'  # last change to the home and support pages, used in sitemap.xml
 LANGS = {
  'zh-hant': dict(lang='zh-Hant', name='繁體中文', app='糰糰整理', home='首頁', support='客服支援', terms='使用條款', privacy='隱私權政策', refund='退費政策', accessibility='無障礙聲明', skip='跳至主要內容', nav='主要導覽', languages='選擇語言', date='版本 1.1 · 生效日', archive='政策版本紀錄', intro='與糰糰一起，為重要回憶留下空間。', desc='照片在裝置上分析，透過滑動與 AI 建議整理相簿。您決定保留與刪除的照片，無需建立 App 帳號。', notice=''),
  'zh-hans': dict(lang='zh-Hans', name='简体中文', app='团团整理', home='首页', support='客服支持', terms='使用条款', privacy='隐私政策', refund='退款政策', accessibility='无障碍声明', skip='跳至主要内容', nav='主导航', languages='选择语言', date='版本 1.1 · 生效日期', archive='政策版本记录', intro='和团团一起，为重要回忆腾出空间。', desc='照片在设备上分析，通过滑动和 AI 建议整理相册。由您决定保留或删除哪些照片，无需注册 App 账号。', notice='本文件为翻译版本，如有歧义以繁体中文版本为准。'),
@@ -78,9 +78,7 @@ def icon(name):
 def badge(locale, size='large'):
     c=site_copy.COPY[locale]; b=site_copy.BADGES[locale]
     img=f'<img class="badge badge-{size}" src="{BASE}/assets/badges/{b}.svg" width="{150 if size=="large" else 120}" height="{50 if size=="large" else 40}" alt="{escape(c["badge_alt"],quote=True)}">'
-    if site_copy.APP_STORE_URL:
-        return f'<a class="badge-link" href="{escape(site_copy.APP_STORE_URL,quote=True)}">{img}</a>'
-    return f'<div class="badge-soon">{img}<p class="soon"><strong>{c["soon"]}</strong></p></div>'
+    return f'<a class="badge-link" href="{escape(site_copy.APP_STORE_URL,quote=True)}">{img}</a>'
 
 def phone(locale, shot, alt, eager=False):
     s=locale if (ROOT/f'assets/shots/{locale}-{shot}.webp').exists() else site_copy.SHOTS[locale]
@@ -157,7 +155,7 @@ def website():
     return {'@type':'WebSite','@id':f'{SITE}/#website','name':'Tidy Hamster','alternateName':NAMES,'url':f'{SITE}/','inLanguage':[v['lang'] for v in LANGS.values()],'publisher':{'@id':f'{SITE}/#organization'}}
 
 def structured(locale,page):
-    """JSON-LD that repeats only what the visible page says. No ratings, no download link before launch."""
+    """JSON-LD that repeats only what the visible page says. No invented ratings."""
     d=LANGS[locale]; c=site_copy.COPY[locale]; home=SITE+url(locale,'index'); here=SITE+url(locale,page); title,description=search_copy.META[locale][page]
     org,site=organization(),website()
     web={'@type':'WebPage','@id':here+'#page','url':here,'name':title,'description':description,'inLanguage':d['lang'],'isPartOf':{'@id':site['@id']},'dateModified':DATE if page in POLICIES else SITE_UPDATED}
@@ -165,7 +163,7 @@ def structured(locale,page):
     if page=='index':
         currency='TWD' if locale=='zh-hant' else 'USD'
         offer=lambda name,price: {'@type':'Offer','name':name,'price':re.sub(r'[^0-9.]','',price),'priceCurrency':currency}
-        app={'@type':'MobileApplication','@id':home+'#app','name':d['app'],'url':home,'description':search_copy.FAQ[locale][0][1],'operatingSystem':'iOS 15.5 or later','applicationCategory':'UtilitiesApplication','creativeWorkStatus':c['soon'],
+        app={'@type':'MobileApplication','@id':home+'#app','name':d['app'],'url':home,'description':search_copy.FAQ[locale][0][1],'operatingSystem':'iOS 15.5 or later','applicationCategory':'UtilitiesApplication','creativeWorkStatus':c['status'],'downloadUrl':site_copy.APP_STORE_URL,'softwareVersion':'1.0',
              'inLanguage':[v['lang'] for v in LANGS.values()],'image':f'{SITE}{BASE}/assets/og/{locale}.jpg','screenshot':[f'{SITE}{BASE}/assets/shots/{site_copy.SHOTS[locale]}-{k}.webp' for k in ('home','swipe','smart')],
              'featureList':[c['cat_'+k] for k in ('similar','blurry','shots','temp')],'publisher':{'@id':org['@id']},
              'offers':[{**offer(c['col_free'],'0'),'description':search_copy.FAQ[locale][4][1]}]+[offer('Pro, '+c['plan_'+k],site_copy.PRICES[locale][k]) for k in ('monthly','yearly','lifetime')]}
@@ -196,7 +194,7 @@ def render(locale,page,body,prefix='',special=None):
     notice=(f'<aside class="notice">{d["notice"]} <a href="{url("zh-hant",page,prefix)}" lang="zh-Hant">繁體中文</a></aside>' if page in POLICIES and locale!='zh-hant' else '')
     links=[(f'{home}#features',c['nav_features'],False),(f'{home}#pricing',c['nav_pricing'],False),(f'{home}#faq',c['nav_faq'],False),(url(locale,'support'),d['support'],page=='support' and not prefix)]
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if cur else '')+f'>{t}</a>' for h,t,cur in links)
-    download=(f'<a class="nav-download" href="{escape(site_copy.APP_STORE_URL,quote=True)}">App Store</a>' if site_copy.APP_STORE_URL else f'<a class="nav-download" href="{home}#download">{c["soon"]}</a>')
+    download=f'<a class="nav-download" href="{escape(site_copy.APP_STORE_URL,quote=True)}">App Store</a>'
     date=f'<p class="meta">{d["date"].replace(" · "," / ")} <time datetime="{DATE}">{DATE}</time></p>' if page in POLICIES else ''
     if page=='index':
         content=body
@@ -253,7 +251,7 @@ def llms():
     docs='\n'.join(f'- [{LANGS["en"][p]}]({SITE}{url("en",p)}): {search_copy.META["en"][p][1]}' for p in PAGES if p!='index')
     return f'''# Tidy Hamster (糰糰整理, 团团整理)
 
-> {search_copy.FAQ['en'][0][1]} Analysis runs on the phone and photos are never uploaded. Not released yet: it is coming soon to the App Store.
+> {search_copy.FAQ['en'][0][1]} Analysis runs on the phone and photos are never uploaded. Version 1.0 is available on the App Store: {site_copy.APP_STORE_URL}.
 
 Last updated {SITE_UPDATED}. The mascot is a hamster called Tuan Tuan (糰糰, 团团, ダンダン, 단단).
 
@@ -287,6 +285,12 @@ def build():
             if page in POLICIES:
                 snapshot=ROOT/f'versions/{DATE}/{locale}/{path}'
                 if not snapshot.exists():write(str(snapshot.relative_to(ROOT)),render(locale,page,body,f'/versions/{DATE}'))
+    # Refresh download navigation in every archive without changing published policy text.
+    for snapshot in (ROOT/'versions').glob('*/**/*.html'):
+        text=snapshot.read_text()
+        download=f'<a class="nav-download" href="{escape(site_copy.APP_STORE_URL,quote=True)}">App Store</a>'
+        updated=re.sub(r'<a class="nav-download"[^>]*>.*?</a>',lambda m: download,text)
+        if updated!=text:snapshot.write_text(updated)
     write('index.html',gateway())
     write('sitemap.xml',sitemap()); write('robots.txt',robots()); write('llms.txt',llms())
     version_body=''

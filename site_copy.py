@@ -4,9 +4,8 @@ Facts here mirror the App (paywall, onboarding and quota strings in photo-cleane
 and the published policies. Do not add features, ratings or claims the App does not have.
 """
 
-# Fill in when the App is live. Until then the badge is shown without a link,
-# next to a "coming soon" status.
-APP_STORE_URL = ''
+# Universal App Store link; Apple selects the visitor's storefront.
+APP_STORE_URL = 'https://apps.apple.com/app/id6852084271'
 
 # Screenshots per language. Simplified Chinese, Japanese and Korean pages reuse the closest
 # language until App screens are captured again.
@@ -26,7 +25,7 @@ COPY = {
     nav_features='功能', nav_pricing='價格', nav_faq='常見問題', menu='選單',
     hero_title='照片不上傳，在手機上幫你把相簿整理乾淨',
     hero_body='滑一下決定留下或刪除；相似、模糊和截圖，糰糰先幫你找出來。分析全在 iPhone 上完成，不用註冊帳號。',
-    soon='即將在 App Store 上架',
+    status='已在 App Store 上架',
     badge_alt='在 App Store 下載',
     shot_home='糰糰整理首頁：顯示可以整理出的空間、裝置儲存用量，以及相似照片與模糊照片的建議',
     swipe_title='一次一張，滑一下就決定',
@@ -61,7 +60,7 @@ COPY = {
     price_link='退費政策',
     faq_title='常見問題',
     faq_more='看所有問題與聯絡方式',
-    final_title='上架後，就能在 iPhone 下載',
+    final_title='現在就能在 iPhone 下載',
     final_body='有問題或建議，寫信給我們，我們以 3 個工作天內回覆為目標。',
     footer_policies='政策', footer_help='協助', footer_lang='語言', footer_by='個人開發者',
 ),
@@ -69,7 +68,7 @@ COPY = {
     nav_features='功能', nav_pricing='价格', nav_faq='常见问题', menu='菜单',
     hero_title='照片不上传，在手机上帮你把相册整理干净',
     hero_body='滑一下决定保留或删除；相似、模糊和截图，团团先帮你找出来。分析全部在 iPhone 上完成，不用注册账号。',
-    soon='即将在 App Store 上架',
+    status='已在 App Store 上架',
     badge_alt='在 App Store 下载',
     shot_home='团团整理首页：显示可以整理出的空间、设备存储用量，以及相似照片与模糊照片的建议',
     swipe_title='一次一张，滑一下就决定',
@@ -104,7 +103,7 @@ COPY = {
     price_link='退款政策',
     faq_title='常见问题',
     faq_more='查看全部问题和联系方式',
-    final_title='上架后，就能在 iPhone 下载',
+    final_title='现在就能在 iPhone 下载',
     final_body='有问题或建议，请给我们写信，我们以 3 个工作日内回复为目标。',
     footer_policies='政策', footer_help='帮助', footer_lang='语言', footer_by='个人开发者',
 ),
@@ -112,7 +111,7 @@ COPY = {
     nav_features='Features', nav_pricing='Pricing', nav_faq='FAQ', menu='Menu',
     hero_title='Tidy your photo library on your phone. Nothing gets uploaded.',
     hero_body='Swipe to keep or delete. Tuan Tuan finds similar shots, blurry photos and screenshots for you. Everything is analyzed on your iPhone, with no account to create.',
-    soon='Coming soon to the App Store',
+    status='Available on the App Store',
     badge_alt='Download on the App Store',
     shot_home='Tidy Hamster home screen showing the space you could free up, device storage used and suggestions for similar and blurry photos',
     swipe_title='One photo at a time, one swipe each',
@@ -147,7 +146,7 @@ COPY = {
     price_link='Refund Policy',
     faq_title='Questions',
     faq_more='See all questions and how to contact us',
-    final_title='Download it on iPhone once it launches',
+    final_title='Download it on your iPhone',
     final_body='Questions or ideas? Email us. We aim to reply within 3 business days.',
     footer_policies='Policies', footer_help='Help', footer_lang='Language', footer_by='Independent developer',
 ),
@@ -155,7 +154,7 @@ COPY = {
     nav_features='機能', nav_pricing='料金', nav_faq='よくある質問', menu='メニュー',
     hero_title='写真はアップロードせず、スマホの中でアルバムをすっきり整理',
     hero_body='スワイプで残すか削除するかを決めるだけ。似ている写真、ぼやけた写真、スクリーンショットはダンダンが先に見つけます。分析はすべて iPhone の中で行い、アカウント登録も不要です。',
-    soon='App Store で近日公開',
+    status='App Store で配信中',
     badge_alt='App Store からダウンロード',
     shot_home='Tidy Hamster のホーム画面。整理できる容量、ストレージ使用量、似ている写真とぼやけた写真の提案を表示',
     swipe_title='1 枚ずつ、スワイプで決める',
@@ -190,7 +189,7 @@ COPY = {
     price_link='返金ポリシー',
     faq_title='よくある質問',
     faq_more='すべての質問とお問い合わせ方法',
-    final_title='公開されたら iPhone でダウンロードできます',
+    final_title='今すぐ iPhone でダウンロード',
     final_body='ご質問やご意見はメールでどうぞ。3 営業日以内のお返事を目指しています。',
     footer_policies='ポリシー', footer_help='ヘルプ', footer_lang='言語', footer_by='個人開発者',
 ),
@@ -198,7 +197,7 @@ COPY = {
     nav_features='기능', nav_pricing='요금', nav_faq='자주 묻는 질문', menu='메뉴',
     hero_title='사진은 업로드하지 않고, 휴대폰 안에서 앨범을 깔끔하게',
     hero_body='스와이프로 남길지 지울지 정하세요. 비슷한 사진, 흐릿한 사진, 스크린샷은 단단이 먼저 찾아 드립니다. 분석은 모두 iPhone 안에서 이루어지며 계정을 만들 필요가 없습니다.',
-    soon='App Store 출시 예정',
+    status='App Store에서 다운로드할 수 있어요',
     badge_alt='App Store에서 다운로드',
     shot_home='Tidy Hamster 홈 화면. 정리할 수 있는 용량, 저장 공간 사용량, 비슷한 사진과 흐릿한 사진 제안을 표시',
     swipe_title='한 장씩, 스와이프 한 번으로',
@@ -233,7 +232,7 @@ COPY = {
     price_link='환불 정책',
     faq_title='자주 묻는 질문',
     faq_more='전체 질문과 문의 방법 보기',
-    final_title='출시되면 iPhone에서 다운로드할 수 있어요',
+    final_title='지금 iPhone에서 다운로드하세요',
     final_body='질문이나 의견은 이메일로 보내 주세요. 영업일 기준 3일 이내 답장을 목표로 합니다.',
     footer_policies='정책', footer_help='도움말', footer_lang='언어', footer_by='개인 개발자',
 ),

@@ -35,11 +35,12 @@ All paths are relative to the domain root. The former address `https://easonchan
 4. Run `python3 build.py`, then `python3 fonts.py <photo-cleaner>/assets/fonts` if text changed, then `python3 check.py`. Generated HTML is committed; Pages publishes the `main` root with `.nojekyll`.
 5. After pushing, check every URL above returns HTTPS 200.
 
-## At App Store launch
+## App Store release
 
-- In `search_copy.py` update every text that says the App is not out yet (`META`, `SHARE`, `FAQ`), set `SITE_UPDATED` in `build.py`, and update the MobileApplication data.
+- Version 1.0 is live at https://apps.apple.com/app/id6852084271. The same universal link serves all five website languages; Apple selects the visitor's storefront.
+- Keep `META`, `SHARE` and `FAQ` in `search_copy.py` aligned with availability, update `SITE_UPDATED` in `build.py`, and keep the MobileApplication data current. Regenerate share pictures with `cd hero && npm ci && npm run share` after changing `SHARE` (after rebuilding pages and fonts).
 - Retake the App screenshots: the daily allowance label was removed from `*-swipe.webp` because the allowance is now 30 deletions and 3 groups of similar photos a day.
-- Set `APP_STORE_URL` in `site_copy.py`; the badge then links to the App Store and the “coming soon” line disappears.
+- `APP_STORE_URL` in `site_copy.py` powers every download badge and navigation link. Rebuilding also updates download navigation in archived policies while preserving their published policy text.
 - Prices on the landing page are base prices (US$1.99 / US$9.99 / US$19.99; Taiwan NT$60 / NT$300 / NT$590). Recheck them against App Store Connect.
 - Screenshots: Simplified Chinese reuses the Traditional Chinese App screens; Japanese and Korean reuse the English screens until the App ships those languages. Replace `assets/shots/` per language when available (600 px wide WebP from the simulator).
 - Version 1.1 of the policies is effective **2026-12-26**; version 1.0 (2026-12-21) stays in `versions/`. If release behavior changes (purchases, statistics or diagnostics tools, markets), update policies and publish a new version. The initial release is iPhone only and excludes mainland China and the EU.
